@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOXSPEED</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at center, #0a0a0a, #111);
+    color: #0ff;
+    font-family: 'Orbitron', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .speedtest-container {
+    text-align: center;
+    backdrop-filter: blur(12px);
+    background: rgba(0,0,0,0.4);
+    padding: 50px;
+    border-radius: 20px;
+    border: 2px solid #0ff;
+    box-shadow: 0 0 20px #0ff, 0 0 40px #0ff66;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    text-shadow: 0 0 10px #0ff, 0 0 20px #0ff66;
+    margin-bottom: 20px;
+  }
+
+  .speed {
+    font-size: 2rem;
+    margin: 10px 0;
+    text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff66ff;
+  }
+
+  .needle-container {
+    width: 200px;
+    height: 100px;
+    margin: 40px auto;
+    position: relative;
+  }
+
+  .needle {
+    width: 4px;
+    height: 90px;
+    background: #ff0;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform-origin: bottom center;
+    transform: rotate(-90deg);
+    transition: transform 0.5s ease-out;
+    box-shadow: 0 0 10px #ff0, 0 0 20px #ff0;
+  }
+
+  .btn {
+    padding: 15px 30px;
+    margin-top: 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(45deg, #0ff, #f0f);
+    color: #000;
+    cursor: pointer;
+    text-shadow: 0 0 5px #fff;
+    transition: 0.3s;
+  }
+
+  .btn:hover {
+    box-shadow: 0 0 20px #0ff, 0 0 40px #f0f;
+    transform: scale(1.1);
+  }
+</style>
+</head>
+<body>
+
+<div class="speedtest-container">
+  <h1>VOXSPEED.NET</h1>
+  <div class="speed">Download: <span id="download">0</span> Mbps</div>
+  <div class="speed">Upload: <span id="upload">0</span> Mbps</div>
+  <div class="speed">Ping: <span id="ping">0</span> ms</div>
+
+  <div class="needle-container">
+    <div class="needle" id="needle"></div>
+  </div>
+
+  <button class="btn" onclick="startTest()">Start Test</button>
+</div>
+
+<script>
+  async function startTest() {
+    const downloadEl = document.getElementById('download');
+    const uploadEl = document.getElementById('upload');
+    const pingEl = document.getElementById('ping');
+    const needle = document.getElementById('needle');
+
+    // Simulate server ping
+    const pingStart = performance.now();
+    await fetch('https://api.voxspeed.net/ping'); // Dummy ping URL
+    const pingTime = Math.floor(performance.now() - pingStart);
+    pingEl.textContent = pingTime;
+
+    // Simulate download test
+    let downloadSpeed = 0;
+    for(let i=0; i<20; i++){
+      downloadSpeed = Math.floor(Math.random()*900+100); // 100-1000 Mbps
+      downloadEl.textContent = downloadSpeed;
+      needle.style.transform = `rotate(${(-90 + downloadSpeed/1000*180)}deg)`;
+      await new Promise(r => setTimeout(r, 200));
+    }
+
+    // Simulate upload test
+    let uploadSpeed = 0;
+    for(let i=0; i<20; i++){
+      uploadSpeed = Math.floor(Math.random()*900+50); // 50-950 Mbps
+      uploadEl.textContent = uploadSpeed;
+      await new Promise(r => setTimeout(r, 150));
+    }
+  }
+</script>
+
+</body>
+</html>
